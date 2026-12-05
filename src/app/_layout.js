@@ -7,10 +7,11 @@ export default function RootLayout() {
       <StatusBar style="dark" />
       <Stack
         screenOptions={{
-          headerStyle: { backgroundColor: '#FFFFFF' },
-          headerTintColor: '#7C6CF0',
+          headerStyle: { backgroundColor: '#F3F7FC' },
+          headerTintColor: '#26305F',
           headerShadowVisible: false,
-          headerTitleStyle: { color: '#2D2A4A' },
+          headerTitleStyle: { color: '#1D2340', fontWeight: '700' },
+          contentStyle: { backgroundColor: '#F3F7FC' },
         }}
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />

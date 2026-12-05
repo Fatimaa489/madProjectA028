@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import Tag from '../../components/Tag';
 import Avatar from '../../components/Avatar';
 import AppButton from '../../components/AppButton';
+import BookCover from '../../components/BookCover';
 import { books } from '../../data/books';
 
 export default function BookDetailsScreen() {
@@ -22,46 +23,56 @@ export default function BookDetailsScreen() {
 
   const handleRequest = () => {
     Alert.alert(
-      'Request sent ✅',
+      'Request sent',
       `${book.owner} will be notified about your request for "${book.title}".`
     );
   };
 
   const handleMessage = () => {
-    Alert.alert('Coming soon 💬', 'Chat with the owner will be added later.');
+    Alert.alert('Coming soon', 'Chat with the owner will be added later.');
   };
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={styles.content}>
       <Stack.Screen options={{ title: 'Book Details' }} />
 
-      <View style={[styles.cover, { backgroundColor: book.color }]}>
-        <Text style={styles.coverEmoji}>{book.emoji}</Text>
-      </View>
+      <BookCover
+        book={book}
+        width="100%"
+        height={220}
+        iconSize={80}
+        decorated
+        style={styles.cover}
+      />
 
       <Text style={styles.title}>{book.title}</Text>
       <Text style={styles.author}>by {book.author}</Text>
 
       <View style={styles.tagsRow}>
-        <Tag label={book.category} color="#1F9E86" backgroundColor="#DDF6EE" />
+        <Tag label={book.category} color="#474D6B" backgroundColor="#EEF1F8" />
         <Tag
           label={book.type}
-          color={isLend ? '#6A5AE0' : '#E8743B'}
-          backgroundColor={isLend ? '#E9E4FF' : '#FFE8DC'}
+          color={isLend ? '#1D2766' : '#135A8A'}
+          backgroundColor={isLend ? '#E4E8FA' : '#D6EBFA'}
         />
-        <Tag label={book.condition} color="#B38600" backgroundColor="#FFF4CC" />
+        <Tag label={book.condition} color="#474D6B" backgroundColor="#EEF1F8" />
       </View>
 
-      <Text style={styles.sectionTitle}>About this book</Text>
-      <Text style={styles.description}>{book.description}</Text>
+      <View style={styles.aboutCard}>
+        <View style={styles.cardHeader}>
+          <Ionicons name="document-text-outline" size={20} color="#26305F" />
+          <Text style={styles.cardTitle}>About this book</Text>
+        </View>
+        <Text style={styles.description}>{book.description}</Text>
+      </View>
 
-      <Text style={styles.sectionTitle}>Owner</Text>
       <View style={styles.ownerCard}>
-        <Avatar letter={book.owner[0]} backgroundColor="#F0658F" />
+        <Avatar letter={book.owner[0]} tone="navy" />
         <View style={styles.ownerInfo}>
+          <Text style={styles.ownerLabel}>Owner</Text>
           <Text style={styles.ownerName}>{book.owner}</Text>
           <View style={styles.locationRow}>
-            <Ionicons name="location-outline" size={14} color="#8A87A6" />
+            <Ionicons name="location" size={14} color="#135A8A" />
             <Text style={styles.location}> {book.location}</Text>
           </View>
         </View>
@@ -85,7 +96,7 @@ export default function BookDetailsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F3F7FC',
   },
   content: {
     padding: 16,
@@ -95,64 +106,76 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: '#F3F7FC',
   },
   notFound: {
     fontSize: 16,
-    color: '#8A87A6',
+    color: '#5C6280',
   },
   cover: {
-    height: 210,
-    borderRadius: 26,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  coverEmoji: {
-    fontSize: 84,
+    borderRadius: 28,
   },
   title: {
-    fontSize: 24,
+    fontSize: 25,
     fontWeight: '800',
-    color: '#2D2A4A',
+    color: '#1D2340',
     marginTop: 24,
   },
   author: {
     fontSize: 15,
-    color: '#8A87A6',
+    color: '#5C6280',
     marginTop: 4,
   },
   tagsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
+    rowGap: 8,
     marginTop: 16,
   },
-  sectionTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: '#2D2A4A',
-    marginTop: 24,
+  aboutCard: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+    padding: 18,
+    marginTop: 20,
+    borderWidth: 1,
+    borderColor: '#DDE6F3',
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
     marginBottom: 8,
+  },
+  cardTitle: {
+    fontSize: 16,
+    fontWeight: '800',
+    color: '#1D2340',
+    marginLeft: 8,
   },
   description: {
     fontSize: 15,
-    color: '#6B6790',
+    color: '#474D6B',
     lineHeight: 22,
   },
   ownerCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAF9FF',
-    borderRadius: 18,
+    backgroundColor: '#D6EBFA',
+    borderRadius: 22,
     padding: 16,
-    borderWidth: 1,
-    borderColor: '#F0EEF8',
+    marginTop: 14,
   },
   ownerInfo: {
     marginLeft: 14,
   },
+  ownerLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    color: '#135A8A',
+  },
   ownerName: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#2D2A4A',
+    fontWeight: '800',
+    color: '#1D2340',
   },
   locationRow: {
     flexDirection: 'row',
@@ -161,10 +184,10 @@ const styles = StyleSheet.create({
   },
   location: {
     fontSize: 13,
-    color: '#8A87A6',
+    color: '#0B3F63',
   },
   mainButton: {
-    marginTop: 28,
+    marginTop: 26,
   },
   secondButton: {
     marginTop: 12,

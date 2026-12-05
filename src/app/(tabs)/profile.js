@@ -1,5 +1,6 @@
 import { View, Text, ScrollView, Alert, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import Avatar from '../../components/Avatar';
 import AppButton from '../../components/AppButton';
@@ -7,10 +8,13 @@ import BookCard from '../../components/BookCard';
 import { books } from '../../data/books';
 import { currentUser } from '../../data/user';
 
-function Stat({ value, label, color, backgroundColor }) {
+function Stat({ value, label, icon }) {
   return (
-    <View style={[styles.stat, { backgroundColor }]}>
-      <Text style={[styles.statValue, { color }]}>{value}</Text>
+    <View style={styles.stat}>
+      <View style={styles.statIcon}>
+        <Ionicons name={icon} size={18} color="#135A8A" />
+      </View>
+      <Text style={styles.statValue}>{value}</Text>
       <Text style={styles.statLabel}>{label}</Text>
     </View>
   );
@@ -20,7 +24,7 @@ export default function ProfileScreen() {
   const myBooks = books.filter((book) => book.owner === currentUser.name);
 
   const showComingSoon = (message) => {
-    Alert.alert('Coming soon ✨', message);
+    Alert.alert('Coming soon', message);
   };
 
   return (
@@ -29,16 +33,14 @@ export default function ProfileScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-        <View style={styles.profileBox}>
-          <Avatar
-            letter={currentUser.name[0]}
-            size={92}
-            backgroundColor="#F0658F"
-          />
+        <View style={styles.banner}>
+          <View style={styles.circleBig} />
+          <View style={styles.circleSmall} />
+          <Avatar letter={currentUser.name[0]} size={92} />
           <Text style={styles.name}>{currentUser.name}</Text>
           <Text style={styles.detail}>{currentUser.detail}</Text>
           <View style={styles.locationRow}>
-            <Ionicons name="location-outline" size={14} color="#8A87A6" />
+            <Ionicons name="location" size={14} color="#BFE0F7" />
             <Text style={styles.location}> {currentUser.location}</Text>
           </View>
         </View>
@@ -52,33 +54,30 @@ export default function ProfileScreen() {
           />
           <AppButton
             title="Add New Book"
-            onPress={() => showComingSoon('Add book form will be added later.')}
+            onPress={() => router.push('/add-book')}
             style={styles.rightButton}
           />
         </View>
 
         <View style={styles.statsRow}>
           <Stat
+            icon="albums-outline"
             value={currentUser.stats.listed}
             label="Listed"
-            color="#6A5AE0"
-            backgroundColor="#E9E4FF"
           />
           <Stat
+            icon="arrow-down-circle-outline"
             value={currentUser.stats.borrowed}
             label="Borrowed"
-            color="#E8743B"
-            backgroundColor="#FFE8DC"
           />
           <Stat
+            icon="swap-horizontal-outline"
             value={currentUser.stats.exchanged}
             label="Exchanged"
-            color="#1F9E86"
-            backgroundColor="#DDF6EE"
           />
         </View>
 
-        <Text style={styles.sectionTitle}>My books 📖</Text>
+        <Text style={styles.sectionTitle}>My books</Text>
         {myBooks.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}
@@ -90,25 +89,47 @@ export default function ProfileScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#ffffff',
+    backgroundColor: '#F3F7FC',
   },
   content: {
     padding: 16,
     paddingBottom: 32,
   },
-  profileBox: {
+  banner: {
     alignItems: 'center',
-    marginTop: 16,
+    backgroundColor: '#26305F',
+    borderRadius: 28,
+    paddingVertical: 28,
+    overflow: 'hidden',
+  },
+  circleBig: {
+    position: 'absolute',
+    width: 190,
+    height: 190,
+    borderRadius: 95,
+    backgroundColor: '#34417A',
+    top: -65,
+    right: -50,
+  },
+  circleSmall: {
+    position: 'absolute',
+    width: 100,
+    height: 100,
+    borderRadius: 50,
+    backgroundColor: '#BFE0F7',
+    bottom: -35,
+    left: -25,
+    opacity: 0.9,
   },
   name: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#2D2A4A',
-    marginTop: 16,
+    color: '#FFFFFF',
+    marginTop: 14,
   },
   detail: {
     fontSize: 14,
-    color: '#8A87A6',
+    color: '#D3D9F2',
     marginTop: 4,
   },
   locationRow: {
@@ -118,11 +139,11 @@ const styles = StyleSheet.create({
   },
   location: {
     fontSize: 13,
-    color: '#8A87A6',
+    color: '#D3D9F2',
   },
   buttonsRow: {
     flexDirection: 'row',
-    marginTop: 20,
+    marginTop: 18,
   },
   leftButton: {
     flex: 1,
@@ -134,29 +155,42 @@ const styles = StyleSheet.create({
   },
   statsRow: {
     flexDirection: 'row',
-    marginTop: 20,
+    marginTop: 18,
   },
   stat: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 16,
+    paddingVertical: 14,
     borderRadius: 20,
     marginHorizontal: 4,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDE6F3',
+  },
+  statIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: '#D6EBFA',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   statValue: {
-    fontSize: 24,
+    fontSize: 22,
     fontWeight: '800',
+    color: '#26305F',
+    marginTop: 8,
   },
   statLabel: {
     fontSize: 13,
-    color: '#6B6790',
+    color: '#5C6280',
     marginTop: 2,
   },
   sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: '#2D2A4A',
-    marginTop: 24,
+    fontSize: 19,
+    fontWeight: '800',
+    color: '#1D2340',
+    marginTop: 26,
     marginBottom: 14,
   },
 });

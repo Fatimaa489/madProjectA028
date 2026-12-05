@@ -14,18 +14,21 @@ export default function CategoryChip({ label, selected, onPress }) {
 const styles = StyleSheet.create({
   chip: {
     paddingHorizontal: 16,
-    paddingVertical: 8,
+    paddingVertical: 9,
     borderRadius: 999,
-    backgroundColor: '#F4F1FF',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDE6F3',
     marginRight: 8,
   },
   chipSelected: {
-    backgroundColor: '#7C6CF0',
+    backgroundColor: '#26305F',
+    borderColor: '#26305F',
   },
   text: {
     fontSize: 14,
-    fontWeight: '600',
-    color: '#6A5AE0',
+    fontWeight: '700',
+    color: '#26305F',
   },
   textSelected: {
     color: '#FFFFFF',

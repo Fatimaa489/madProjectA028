@@ -28,14 +28,15 @@ export default function SearchScreen() {
   return (
     <SafeAreaView style={styles.container} edges={['top']}>
       <View style={styles.header}>
-        <Text style={styles.title}>Find a book 🔍</Text>
+        <Text style={styles.title}>Find a book</Text>
+        <Text style={styles.subtitle}>{filteredBooks.length} books available</Text>
 
         <View style={styles.searchBox}>
-          <Ionicons name="search" size={20} color="#8A87A6" />
+          <Ionicons name="search" size={20} color="#26305F" />
           <TextInput
             style={styles.input}
             placeholder="Search by title or author"
-            placeholderTextColor="#8A87A6"
+            placeholderTextColor="#8B90AB"
             value={query}
             onChangeText={setQuery}
           />
@@ -66,7 +67,9 @@ export default function SearchScreen() {
         keyboardShouldPersistTaps="handled"
         ListEmptyComponent={
           <View style={styles.empty}>
-            <Text style={styles.emptyEmoji}>📭</Text>
+            <View style={styles.emptyIcon}>
+              <Ionicons name="search-outline" size={34} color="#135A8A" />
+            </View>
             <Text style={styles.emptyText}>No books found</Text>
             <AppButton
               title="Clear filters"
@@ -84,7 +87,7 @@ export default function SearchScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#F3F7FC',
   },
   header: {
     paddingHorizontal: 16,
@@ -93,21 +96,28 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: '800',
-    color: '#2D2A4A',
+    color: '#1D2340',
+  },
+  subtitle: {
+    fontSize: 14,
+    color: '#5C6280',
+    marginTop: 4,
   },
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F4F1FF',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     paddingHorizontal: 16,
     marginTop: 16,
+    borderWidth: 1.5,
+    borderColor: '#DDE6F3',
   },
   input: {
     flex: 1,
     paddingVertical: 13,
     marginLeft: 8,
-    color: '#2D2A4A',
+    color: '#1D2340',
   },
   chips: {
     flexGrow: 0,
@@ -122,12 +132,17 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 32,
   },
-  emptyEmoji: {
-    fontSize: 44,
+  emptyIcon: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: '#D6EBFA',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   emptyText: {
-    color: '#8A87A6',
-    marginTop: 8,
+    color: '#5C6280',
+    marginTop: 12,
     fontSize: 15,
   },
   emptyButton: {

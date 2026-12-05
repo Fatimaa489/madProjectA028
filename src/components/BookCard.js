@@ -1,6 +1,8 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import Tag from './Tag';
+import BookCover from './BookCover';
 
 export default function BookCard({ book }) {
   const isLend = book.type === 'Lend';
@@ -10,9 +12,7 @@ export default function BookCard({ book }) {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
       onPress={() => router.push(`/book/${book.id}`)}
     >
-      <View style={[styles.cover, { backgroundColor: book.color }]}>
-        <Text style={styles.emoji}>{book.emoji}</Text>
-      </View>
+      <BookCover book={book} width={70} height={92} iconSize={30} />
 
       <View style={styles.info}>
         <Text style={styles.title} numberOfLines={2}>
@@ -23,12 +23,14 @@ export default function BookCard({ book }) {
         <View style={styles.row}>
           <Tag
             label={book.type}
-            color={isLend ? '#6A5AE0' : '#E8743B'}
-            backgroundColor={isLend ? '#E9E4FF' : '#FFE8DC'}
+            color={isLend ? '#1D2766' : '#135A8A'}
+            backgroundColor={isLend ? '#E4E8FA' : '#D6EBFA'}
           />
-          <Text style={styles.condition}>{book.condition}</Text>
+          <Tag label={book.condition} color="#474D6B" backgroundColor="#EEF1F8" />
         </View>
       </View>
+
+      <Ionicons name="chevron-forward" size={20} color="#9AA3C7" />
     </Pressable>
   );
 }
@@ -36,30 +38,17 @@ export default function BookCard({ book }) {
 const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
+    alignItems: 'center',
     backgroundColor: '#FFFFFF',
     borderRadius: 22,
-    padding: 14,
-    marginBottom: 14,
+    padding: 12,
+    marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#F0EEF8',
-    shadowColor: '#7C6CF0',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 3,
+    borderColor: '#DDE6F3',
   },
   pressed: {
     opacity: 0.85,
-  },
-  cover: {
-    width: 76,
-    height: 98,
-    borderRadius: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  emoji: {
-    fontSize: 34,
+    transform: [{ scale: 0.99 }],
   },
   info: {
     flex: 1,
@@ -68,21 +57,18 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '700',
-    color: '#2D2A4A',
+    fontWeight: '800',
+    color: '#1D2340',
   },
   author: {
     fontSize: 13,
-    color: '#8A87A6',
+    color: '#5C6280',
     marginTop: 2,
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
+    flexWrap: 'wrap',
     marginTop: 10,
-  },
-  condition: {
-    fontSize: 12,
-    color: '#8A87A6',
+    rowGap: 6,
   },
 });

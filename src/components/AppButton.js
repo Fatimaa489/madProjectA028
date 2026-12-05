@@ -1,6 +1,7 @@
 import { Text, Pressable, StyleSheet } from 'react-native';
 
-// variant: 'primary' | 'soft' | 'outline'
+// variant: 'primary' | 'soft' | 'outline' | 'light' | 'ghost'
+// light and ghost are for dark (navy) backgrounds
 export default function AppButton({ title, onPress, variant = 'primary', style }) {
   return (
     <Pressable
@@ -20,36 +21,51 @@ export default function AppButton({ title, onPress, variant = 'primary', style }
 const styles = StyleSheet.create({
   button: {
     paddingVertical: 14,
-    paddingHorizontal: 20,
+    paddingHorizontal: 22,
     borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   pressed: {
-    opacity: 0.8,
+    opacity: 0.85,
+    transform: [{ scale: 0.98 }],
   },
   text: {
     fontSize: 15,
     fontWeight: '700',
   },
   primary: {
-    backgroundColor: '#7C6CF0',
+    backgroundColor: '#26305F',
   },
   primaryText: {
     color: '#FFFFFF',
   },
   soft: {
-    backgroundColor: '#E9E4FF',
+    backgroundColor: '#D6EBFA',
   },
   softText: {
-    color: '#6A5AE0',
+    color: '#0B3F63',
   },
   outline: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1.5,
-    borderColor: '#7C6CF0',
+    borderColor: '#B8C3E3',
   },
   outlineText: {
-    color: '#6A5AE0',
+    color: '#26305F',
+  },
+  light: {
+    backgroundColor: '#BFE0F7',
+  },
+  lightText: {
+    color: '#0B3F63',
+  },
+  ghost: {
+    backgroundColor: 'transparent',
+    borderWidth: 1.5,
+    borderColor: '#7D89C4',
+  },
+  ghostText: {
+    color: '#FFFFFF',
   },
 });
