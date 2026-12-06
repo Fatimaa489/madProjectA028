@@ -1,7 +1,12 @@
-import { Tabs } from 'expo-router';
+import { Tabs, Redirect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { isLoggedIn } from '../../data/auth';
 
 export default function TabsLayout() {
+  if (!isLoggedIn()) {
+    return <Redirect href="/login" />;
+  }
+
   return (
     <Tabs
       screenOptions={{

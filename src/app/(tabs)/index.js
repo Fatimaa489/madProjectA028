@@ -6,9 +6,10 @@ import Avatar from '../../components/Avatar';
 import AppButton from '../../components/AppButton';
 import BookCard from '../../components/BookCard';
 import { books } from '../../data/books';
-import { currentUser } from '../../data/user';
+import { getCurrentUser } from '../../data/auth';
 
 function ListHeader() {
+  const currentUser = getCurrentUser();
   const firstName = currentUser.name.split(' ')[0];
 
   return (

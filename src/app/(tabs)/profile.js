@@ -6,7 +6,7 @@ import Avatar from '../../components/Avatar';
 import AppButton from '../../components/AppButton';
 import BookCard from '../../components/BookCard';
 import { books } from '../../data/books';
-import { currentUser } from '../../data/user';
+import { getCurrentUser, logOut } from '../../data/auth';
 
 function Stat({ value, label, icon }) {
   return (
@@ -21,7 +21,22 @@ function Stat({ value, label, icon }) {
 }
 
 export default function ProfileScreen() {
+  const currentUser = getCurrentUser();
   const myBooks = books.filter((book) => book.owner === currentUser.name);
+
+  const handleLogout = () => {
+    Alert.alert('Log out', 'Are you sure you want to log out?', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Log out',
+        style: 'destructive',
+        onPress: () => {
+          logOut();
+          router.replace('/login');
+        },
+      },
+    ]);
+  };
 
   const showComingSoon = (message) => {
     Alert.alert('Coming soon', message);
@@ -78,9 +93,21 @@ export default function ProfileScreen() {
         </View>
 
         <Text style={styles.sectionTitle}>My books</Text>
-        {myBooks.map((book) => (
-          <BookCard key={book.id} book={book} />
-        ))}
+        {myBooks.length === 0 ? (
+          <View style={styles.emptyCard}>
+            <Ionicons name="book-outline" size={28} color="#135A8A" />
+            <Text style={styles.emptyText}>You haven't listed any books yet.</Text>
+          </View>
+        ) : (
+          myBooks.map((book) => <BookCard key={book.id} book={book} />)
+        )}
+
+        <AppButton
+          title="Log out"
+          variant="outline"
+          onPress={handleLogout}
+          style={styles.logout}
+        />
       </ScrollView>
     </SafeAreaView>
   );
@@ -192,5 +219,22 @@ const styles = StyleSheet.create({
     color: '#1D2340',
     marginTop: 26,
     marginBottom: 14,
+  },
+  emptyCard: {
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: '#DDE6F3',
+    paddingVertical: 24,
+    marginBottom: 12,
+  },
+  emptyText: {
+    fontSize: 14,
+    color: '#5C6280',
+    marginTop: 8,
+  },
+  logout: {
+    marginTop: 12,
   },
 });
