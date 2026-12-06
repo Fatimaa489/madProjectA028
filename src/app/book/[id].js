@@ -6,6 +6,8 @@ import Avatar from '../../components/Avatar';
 import AppButton from '../../components/AppButton';
 import BookCover from '../../components/BookCover';
 import { books } from '../../data/books';
+import { getCurrentUser } from '../../data/auth';
+import { addRequest, hasRequested } from '../../data/requests';
 
 export default function BookDetailsScreen() {
   const { id } = useLocalSearchParams();
@@ -22,9 +24,19 @@ export default function BookDetailsScreen() {
   const isLend = book.type === 'Lend';
 
   const handleRequest = () => {
+    if (book.owner === getCurrentUser().name) {
+      Alert.alert('This is your book', 'You cannot request your own book.');
+      return;
+    }
+    if (hasRequested(book.id)) {
+      Alert.alert('Already requested', 'You have already sent a request for this book.');
+      return;
+    }
+
+    addRequest(book);
     Alert.alert(
       'Request sent',
-      `${book.owner} will be notified about your request for "${book.title}".`
+      `${book.owner} will be notified about your request for "${book.title}". You can see it in the Requests tab.`
     );
   };
 
